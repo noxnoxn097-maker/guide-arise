@@ -142,4 +142,47 @@ function tick(){var now=Date.now(),d=new Date(now),p=function(n){return(n<10?"0"
  $("live").innerHTML=rows.map(function(r){var on=!!r.s.act,t=on?mmss(r.s.act-now):mmss((r.s.nxt||now)-now);
   return"<div class='ev"+(on?" on":"")+"'><span class='e'>"+r.ev.e+"</span><div><b>"+r.ev.n+"</b><small>"+r.ev.w+"</small></div><div class='s'>"+t+"<em>"+(on?"en cours, fin dans":"prochain dans")+"</em></div></div>"}).join("")}
 tick();setInterval(function(){if(home.style.display!=="none")tick()},1000);
-</script></body></html>
+</script><!-- ===== INTRO DE BIENVENUE : à coller juste avant </body> dans index.html ===== -->
+<style>
+#arise-intro{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;
+background:radial-gradient(700px 420px at 50% 40%,#2a1a6b,transparent 70%),radial-gradient(600px 400px at 100% 100%,#0b3a7a88,transparent),#070713;
+color:#e8eaff;font-family:'Orbitron','Segoe UI',system-ui,sans-serif;transition:opacity .8s ease,visibility .8s}
+#arise-intro.out{opacity:0;visibility:hidden}
+#arise-intro .sw{font-size:54px;filter:drop-shadow(0 0 18px #7c5cff);animation:ai-pop .9s cubic-bezier(.2,1.4,.4,1) both}
+#arise-intro .hi{margin-top:14px;font-size:clamp(13px,3.6vw,20px);letter-spacing:.5em;color:#8fd8ff;text-transform:uppercase;animation:ai-up .8s .5s both}
+#arise-intro h1{margin:10px 0 0;font-weight:900;font-size:clamp(34px,10vw,84px);line-height:1.05;background:linear-gradient(90deg,#8fd8ff,#9b7bff 55%,#d28bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px #7c5cffaa);animation:ai-up .9s 1s both}
+#arise-intro .by{margin-top:26px;font-size:clamp(14px,3.8vw,22px);color:#9da3d6;animation:ai-up .8s 1.9s both}
+#arise-intro .by b{color:#ffd86b;font-weight:700}
+#arise-intro .line{width:min(320px,70vw);height:3px;margin-top:34px;border-radius:3px;background:#1d1f52;overflow:hidden}
+#arise-intro .line i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4a2fc0,#d28bff);animation:ai-bar 3.6s .3s linear forwards}
+#arise-intro .skip{position:absolute;bottom:22px;font:500 13px system-ui,sans-serif;color:#9da3d655;animation:ai-up .6s 2s both}
+#arise-intro .p{position:absolute;width:4px;height:4px;border-radius:50%;background:#9b7bff;box-shadow:0 0 10px #9b7bff;opacity:0;animation:ai-float 5s linear infinite}
+@keyframes ai-pop{from{opacity:0;transform:scale(.3) rotate(-25deg)}to{opacity:1;transform:none}}
+@keyframes ai-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes ai-bar{to{width:100%}}
+@keyframes ai-float{0%{opacity:0;transform:translateY(40px)}20%{opacity:.9}100%{opacity:0;transform:translateY(-260px)}}
+@media (prefers-reduced-motion:reduce){#arise-intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<div id="arise-intro" role="dialog" aria-label="Bienvenue">
+  <div class="sw">⚔️</div>
+  <div class="hi">Bienvenue sur le</div>
+  <h1>GUIDE ARISE</h1>
+  <div class="by">Fait par <b>Noxnox</b> · Guilde <b>Kogarasumaru</b></div>
+  <div class="line"><i></i></div>
+  <div class="skip">Touche pour passer</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('arise-intro'); if(!el) return;
+  try{ if(sessionStorage.getItem('ariseIntro')){ el.remove(); return; } }catch(e){}
+  for(var i=0;i<22;i++){var p=document.createElement('span');p.className='p';
+    p.style.left=Math.random()*100+'%';p.style.top=(45+Math.random()*50)+'%';
+    p.style.animationDelay=(Math.random()*4)+'s';p.style.animationDuration=(3+Math.random()*3)+'s';el.appendChild(p);}
+  function close(){ if(el.classList.contains('out')) return; el.classList.add('out');
+    try{sessionStorage.setItem('ariseIntro','1');}catch(e){} setTimeout(function(){el.remove();},900); }
+  el.addEventListener('click',close); setTimeout(close,4300);
+})();
+</script>
+<!-- ===== FIN INTRO ===== -->
+
+</body></html>
